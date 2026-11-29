@@ -25,7 +25,7 @@ export function AdSenseSlot({ format = 'horizontal', slotId, className = '' }: A
   }, []);
 
   useEffect(() => {
-    if (publisherId) {
+    if (publisherId && slotId) {
       try {
         const win = window as unknown as { adsbygoogle?: unknown[] };
         win.adsbygoogle = win.adsbygoogle || [];
@@ -34,9 +34,10 @@ export function AdSenseSlot({ format = 'horizontal', slotId, className = '' }: A
         // Ads might be blocked or script loading
       }
     }
-  }, [publisherId]);
+  }, [publisherId, slotId]);
 
-  if (!publisherId) {
+  // 광고 단위 ID가 없으면 빈 광고 상자를 표시하지 않습니다.
+  if (!publisherId || !slotId) {
     return null;
   }
 
@@ -53,7 +54,7 @@ export function AdSenseSlot({ format = 'horizontal', slotId, className = '' }: A
         className="adsbygoogle"
         style={{ display: 'block' }}
         data-ad-client={publisherId}
-        data-ad-slot={slotId || '1234567890'}
+        data-ad-slot={slotId}
         data-ad-format={format === 'horizontal' ? 'horizontal' : format === 'rectangle' ? 'rectangle' : 'auto'}
         data-full-width-responsive="true"
       />

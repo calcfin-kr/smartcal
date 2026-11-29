@@ -15,7 +15,7 @@ export function SeoSettingsModal({ isOpen, onClose }: SeoSettingsModalProps) {
   const [savedNotice, setSavedNotice] = useState<boolean>(false);
 
   // Current deployed URL
-  const currentAppUrl = typeof window !== 'undefined' ? window.location.origin : 'https://ais-pre-d2dlcpvbpy5zg4nnptd3vw-423911175142.asia-northeast1.run.app';
+  const currentAppUrl = typeof window !== 'undefined' ? window.location.origin : 'https://smartcal.kr';
 
   useEffect(() => {
     try {
@@ -51,10 +51,10 @@ export function SeoSettingsModal({ isOpen, onClose }: SeoSettingsModalProps) {
 
       // Update in DOM Head
       const gscMeta = document.getElementById('meta-gsc') as HTMLMetaElement | null;
-      if (gscMeta) gscMeta.content = gscCode.trim() || 'YOUR_GOOGLE_SEARCH_CONSOLE_CODE';
+      if (gscMeta) gscMeta.content = gscCode.trim() || 'NYy9nI_OOFTnlY4yRafUodvqGQlthXC5jFFhKZx5yLg';
 
       const adsMeta = document.getElementById('meta-adsense') as HTMLMetaElement | null;
-      if (adsMeta) adsMeta.content = adSensePubId.trim() || 'ca-pub-0000000000000000';
+      if (adsMeta) adsMeta.content = adSensePubId.trim() || 'ca-pub-9570087715213390';
 
       setSavedNotice(true);
       setTimeout(() => {
