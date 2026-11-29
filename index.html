@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Guard against browser extensions attempting to overwrite getter-only window.fetch
+      (function () {
+        try {
+          var desc = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (desc && desc.get && !desc.set && desc.configurable) {
+            var origGet = desc.get;
+            var customFetch = null;
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: desc.enumerable,
+              get: function () {
+                return customFetch || origGet.call(window);
+              },
+              set: function (val) {
+                customFetch = val;
+              },
+            });
+          }
+        } catch (_) {}
+        window.addEventListener(
+          'error',
+          function (e) {
+            if (e && e.filename && e.filename.indexOf('chrome-extension://') === 0) {
+              e.preventDefault();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <title>스마트 멀티 계산기 – 일반·공학·부가세·평수·실수령액 올인원 계산기</title>
+    <meta name="description" content="기본 및 공학용 연산, 부가세(VAT 10%)·할인율·더치페이·대출이자, 연봉 실수령액 계산과 아파트 평수·단위 변환을 무료로 제공하는 스마트 계산기입니다." />
+    <meta name="keywords" content="계산기, 공학용 계산기, 부가세 계산기, 아파트 평수 계산기, 평수 ㎡ 변환, 연봉 실수령액 계산기, 4대보험 계산기, 더치페이 계산기, D-Day 계산기, 프로그래머 계산기, 대출이자 계산기" />
+    <meta name="author" content="스마트 멀티 계산기" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+
+    <!-- Google Search Console 소유권 확인 태그 (설정에서 변경 가능) -->
+    <meta name="google-site-verification" id="meta-gsc" content="YOUR_GOOGLE_SEARCH_CONSOLE_CODE" />
+
+    <!-- Google AdSense 계정 태그 (설정에서 변경 가능) -->
+    <meta name="google-adsense-account" id="meta-adsense" content="ca-pub-0000000000000000" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://ais-pre-d2dlcpvbpy5zg4nnptd3vw-423911175142.asia-northeast1.run.app" />
+
+    <!-- Web App Manifest (PWA 홈 화면 추가 지원) -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="스마트계산기" />
+
+    <!-- OpenGraph Social Cards -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="스마트 멀티 계산기 – 일반·공학·부가세·평수·실수령액 올인원 계산기" />
+    <meta property="og:description" content="기본 및 공학용 연산, 부가세(VAT 10%)·할인율·더치페이·대출이자, 연봉 실수령액 계산과 아파트 평수·단위 변환을 무료로 제공하는 스마트 계산기입니다." />
+    <meta property="og:site_name" content="스마트 멀티 계산기" />
+    <meta property="og:url" content="https://ais-pre-d2dlcpvbpy5zg4nnptd3vw-423911175142.asia-northeast1.run.app" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="스마트 멀티 계산기 – 올인원 온라인 계산기" />
+    <meta name="twitter:description" content="일반·공학·부가세·평수·실수령액·더치페이 무료 계산기" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Schema.org WebApplication & SoftwareApplication Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "스마트 멀티 계산기",
+      "alternateName": "Smart Multi Calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "description": "기본 및 공학용 연산, 부가세(VAT)·할인율·더치페이·금융 계산, 평수 및 단위 변환과 실시간 히스토리를 제공하는 올인원 웹 계산기",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "기본 사칙연산 및 실시간 미리보기",
+        "공학용 삼각함수, 로그, 거듭제곱, 팩토리얼",
+        "프로그래머 16진수·10진수·8진수·2진수 비트 계산",
+        "D-Day 및 날짜 간격 계산",
+        "한국 부동산 아파트 평수 및 평당가 환산",
+        "부가세 10% 공급가액 및 합계 역산",
+        "연봉 및 월급 4대보험 실수령액 계산",
+        "더치페이 N빵 카카오톡 정산 문구 복사"
+      ]
+    }
+    </script>
+
+    <!-- Schema.org FAQPage Structured Data (Google Rich Snippets) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "부가세 포함 금액에서 공급가액과 부가세를 어떻게 분리하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "합계금액을 1.1로 나누면 공급가액이 산출되며, 합계금액에서 공급가액을 뺀 금액이 부가세(10%)가 됩니다. 예: 110,000원 ÷ 1.1 = 공급가액 100,000원, 부가세 10,000원."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "아파트 평수와 제곱미터(㎡)는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1평은 약 3.305785㎡이며, 반대로 1㎡는 약 0.3025평입니다. 예를 들어 국민평형인 전용 84㎡는 84 × 0.3025 = 약 25.4평(공급면적 기준 약 34평형)이 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월급 실수령액에서 공제되는 4대 사회보험 요율은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "근로자 부담분 기준 국민연금 4.5%, 건강보험 3.545%, 장기요양보험(건강보험료의 12.95%), 고용보험 0.9%가 공제되며, 여기에 부양가족 수에 따른 근로소득세와 지방소득세(소득세의 10%)가 추가 공제됩니다."
+          }
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
