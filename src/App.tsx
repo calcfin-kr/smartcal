@@ -10,8 +10,6 @@ import {
   VolumeX,
   Cpu,
   Calendar,
-  Settings,
-  ShieldCheck,
 } from 'lucide-react';
 import { StandardCalculator } from './components/StandardCalculator';
 import { ProgrammerCalculator } from './components/ProgrammerCalculator';
@@ -20,7 +18,6 @@ import { UnitConverter } from './components/UnitConverter';
 import { FinanceCalculator } from './components/FinanceCalculator';
 import { HistoryDrawer } from './components/HistoryDrawer';
 import { KeyboardShortcutsModal } from './components/KeyboardShortcutsModal';
-import { SeoSettingsModal } from './components/SeoSettingsModal';
 import { LegalModal, LegalTab } from './components/LegalModal';
 import { KnowledgeBaseSection } from './components/KnowledgeBaseSection';
 import { AdSenseSlot } from './components/AdSenseSlot';
@@ -57,7 +54,6 @@ export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [shortcutsOpen, setShortcutsOpen] = useState<boolean>(false);
-  const [seoModalOpen, setSeoModalOpen] = useState<boolean>(false);
   const [legalModalOpen, setLegalModalOpen] = useState<boolean>(() => window.location.hash === '#privacy');
   const [legalTab, setLegalTab] = useState<LegalTab>('privacy');
   const [externalInput, setExternalInput] = useState<string | null>(null);
@@ -253,19 +249,6 @@ export default function App() {
 
           {/* Zone 3: 1 primary action */}
           <div className="flex items-center gap-1.5 shrink-0">
-            {/* Google Search Console & AdSense Settings Button */}
-            <button
-              onClick={() => {
-                soundEngine.playClick('toggle');
-                setSeoModalOpen(true);
-              }}
-              className="px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5 border border-slate-200 dark:border-slate-800"
-              title="구글 서치콘솔 & 애드센스 설정"
-            >
-              <Settings className="w-3.5 h-3.5 text-blue-600" />
-              <span className="hidden sm:inline">서치콘솔/애드센스</span>
-            </button>
-
             <button
               onClick={toggleSound}
               aria-label={soundEnabled ? '효과음 끄기' : '효과음 켜기'}
@@ -454,14 +437,6 @@ export default function App() {
               >
                 단축키
               </button>
-              <span aria-hidden="true">·</span>
-              <button
-                onClick={() => setSeoModalOpen(true)}
-                className="text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 font-semibold"
-              >
-                <Settings className="w-3 h-3" />
-                서치콘솔/애드센스 설정
-              </button>
             </div>
           </div>
 
@@ -482,11 +457,6 @@ export default function App() {
       <KeyboardShortcutsModal
         isOpen={shortcutsOpen}
         onClose={() => setShortcutsOpen(false)}
-      />
-
-      <SeoSettingsModal
-        isOpen={seoModalOpen}
-        onClose={() => setSeoModalOpen(false)}
       />
 
       <LegalModal
