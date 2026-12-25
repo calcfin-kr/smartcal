@@ -122,18 +122,19 @@ export function FinanceCalculator() {
     const monthlyGross = salaryInputMode === 'annual' ? Math.round(salaryAmount / 12) : salaryAmount;
     const taxablePay = Math.max(0, monthlyGross - taxFreeMeal);
 
+    // 4대보험료는 비과세 식대를 뺀 과세 급여 기준
     // 1. 국민연금 (기준소득월액 상한 적용)
-    const pensionBase = Math.min(monthlyGross, INSURANCE.pensionCap);
+    const pensionBase = Math.min(taxablePay, INSURANCE.pensionCap);
     const nationalPension = Math.round((pensionBase * INSURANCE.pension) / 100);
 
     // 2. 건강보험
-    const healthInsurance = Math.round((monthlyGross * INSURANCE.health) / 100);
+    const healthInsurance = Math.round((taxablePay * INSURANCE.health) / 100);
 
     // 3. 장기요양보험 (건강보험료 대비 비율)
     const careInsurance = Math.round((healthInsurance * INSURANCE.care) / 100);
 
     // 4. 고용보험
-    const employmentInsurance = Math.round((monthlyGross * INSURANCE.employment) / 100);
+    const employmentInsurance = Math.round((taxablePay * INSURANCE.employment) / 100);
 
     // 5. 근로소득세 (간이세액표 기반 근사 계산)
     let incomeTax = 0;
