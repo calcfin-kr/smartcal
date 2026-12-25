@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { soundEngine } from '../utils/audioFeedback';
 import { getInsuranceRates } from '../utils/insuranceRates';
+import { monthlyIncomeTax } from '../utils/incomeTax';
 
 const INSURANCE = getInsuranceRates();
 
@@ -136,26 +137,14 @@ export function FinanceCalculator() {
     // 4. 고용보험
     const employmentInsurance = Math.round((taxablePay * INSURANCE.employment) / 100);
 
-    // 5. 근로소득세 (간이세액표 기반 근사 계산)
-    let incomeTax = 0;
-    if (taxablePay > 1060000) {
-      const taxableAnnual = taxablePay * 12;
-      let calculatedAnnualTax = 0;
-      if (taxableAnnual <= 14000000) {
-        calculatedAnnualTax = taxableAnnual * 0.06;
-      } else if (taxableAnnual <= 50000000) {
-        calculatedAnnualTax = 840000 + (taxableAnnual - 14000000) * 0.15;
-      } else if (taxableAnnual <= 88000000) {
-        calculatedAnnualTax = 6240000 + (taxableAnnual - 50000000) * 0.24;
-      } else {
-        calculatedAnnualTax = 15360000 + (taxableAnnual - 88000000) * 0.35;
-      }
-      // 근로소득공제 및 기본공제 감면 반영
-      incomeTax = Math.max(0, Math.round((calculatedAnnualTax / 12) * 0.45));
-      if (dependents > 1) {
-        incomeTax = Math.max(0, Math.round(incomeTax * (1 - (dependents - 1) * 0.08)));
-      }
-    }
+    // 5. 근로소득세 (연 세액을 구해 12로 나눈 추정치)
+    const incomeTax = monthlyIncomeTax({
+      annualTaxablePay:
+        salaryInputMode === 'annual' ? Math.max(0, salaryAmount - taxFreeMeal * 12) : taxablePay * 12,
+      dependents,
+      annualPension: nationalPension * 12,
+      annualOtherInsurance: (healthInsurance + careInsurance + employmentInsurance) * 12,
+    });
 
     // 6. 지방소득세 (소득세의 10%)
     const localIncomeTax = Math.floor(incomeTax * 0.1 / 10) * 10;
