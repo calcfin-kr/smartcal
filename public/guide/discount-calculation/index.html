@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>20% + 10% 할인은 30%가 아니다: 할인율 계산에서 자주 틀리는 것 – 스마트 멀티 계산기</title>
+<meta name="description" content="중복 할인, 1+1 행사, 쿠폰 적용 순서, 할인 전 가격 거꾸로 구하기까지 쇼핑할 때 쓰는 할인 계산을 정리했습니다." />
+<link rel="canonical" href="https://smartcal.kr/guide/discount-calculation/" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:site_name" content="스마트 멀티 계산기" />
+<meta property="og:title" content="20% + 10% 할인은 30%가 아니다: 할인율 계산에서 자주 틀리는 것" />
+<meta property="og:description" content="중복 할인, 1+1 행사, 쿠폰 적용 순서, 할인 전 가격 거꾸로 구하기까지 쇼핑할 때 쓰는 할인 계산을 정리했습니다." />
+<meta property="og:url" content="https://smartcal.kr/guide/discount-calculation/" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="google-adsense-account" content="ca-pub-9570087715213390" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9570087715213390" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"20% + 10% 할인은 30%가 아니다: 할인율 계산에서 자주 틀리는 것","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@type":"Organization","name":"스마트 멀티 계산기"},"mainEntityOfPage":"https://smartcal.kr/guide/discount-calculation/"}</script>
+<style>
+body{margin:0;background:#f8fafc;color:#334155;font:15px/1.8 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.bar{max-width:760px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+header,footer{background:#fff;border-bottom:1px solid #e2e8f0}footer{border:0;border-top:1px solid #e2e8f0;font-size:13px;color:#64748b}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;font-weight:600}a{color:#2563eb}nav a{text-decoration:none}
+.logo{font-size:18px;font-weight:800;color:#0f172a;text-decoration:none}
+main{max-width:720px;margin:0 auto;padding:28px 20px 64px}
+h1{color:#0f172a;font-size:26px;line-height:1.4;margin:12px 0 4px}h2{color:#0f172a;font-size:19px;margin:34px 0 8px}
+.date{color:#64748b;font-size:13px}.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}th,td{padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:left}th{background:#f1f5f9;color:#0f172a}
+.box{margin:28px 0;padding:14px 18px;border-left:4px solid #2563eb;background:#eff6ff}
+.posts{list-style:none;padding:0}.posts li{padding:16px 0;border-bottom:1px solid #e2e8f0}.posts a{font-size:17px;font-weight:700;text-decoration:none}.posts p{margin:4px 0 0}
+@media (prefers-color-scheme:dark){body{background:#020617;color:#cbd5e1}header,footer{background:#0f172a;border-color:#1e293b}h1,h2,th,.logo{color:#f8fafc}a{color:#60a5fa}th{background:#1e293b}th,td,.posts li{border-color:#1e293b}.box{background:#0f1f3d}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="/">스마트 멀티 계산기</a><nav aria-label="사이트 메뉴"><a href="/">계산기</a><a href="/guide/">가이드</a></nav></div></header>
+<main>
+<p><a href="/guide/">가이드 전체 보기</a></p>
+<h1>20% + 10% 할인은 30%가 아니다: 할인율 계산에서 자주 틀리는 것</h1>
+<p class="date">작성일 2026-12-26</p>
+<p>"20% 할인에 추가 10% 쿠폰"이라고 하면 30% 할인처럼 들리지만 실제로는 28%입니다. 할인 문구는 대개 가장 커 보이는 방식으로 적혀 있습니다. 몇 가지 계산만 익혀 두면 어느 쪽이 정말 싼지 바로 알 수 있습니다.</p>
+<h2>중복 할인은 더하지 않고 곱한다</h2>
+<p>두 번째 할인은 이미 깎인 가격에 적용됩니다. 10만 원짜리 옷에 20% 할인을 적용하면 8만 원이고, 여기서 10%를 더 깎으면 7만 2,000원입니다. 처음 가격에서 28%가 빠졌습니다.</p>
+<p><b>최종 가격 = 정가 × (1 − 첫 할인율) × (1 − 추가 할인율)</b></p>
+<div class="wrap"><table><tr><th>표시된 할인</th><th>더하면</th><th>실제 할인율</th></tr><tr><td>10% + 10%</td><td>20%</td><td>19%</td></tr><tr><td>20% + 10%</td><td>30%</td><td>28%</td></tr><tr><td>30% + 20%</td><td>50%</td><td>44%</td></tr><tr><td>50% + 30%</td><td>80%</td><td>65%</td></tr></table></div>
+<p>할인율이 클수록 차이도 커집니다. 순서는 상관없습니다. 10%를 먼저 적용하고 20%를 나중에 적용해도 결과는 같습니다.</p>
+<h2>금액 쿠폰은 순서가 중요하다</h2>
+<p>퍼센트 할인과 "5,000원 할인"이 섞이면 순서에 따라 결과가 달라집니다. 5만 원짜리 상품에 20% 할인과 5,000원 쿠폰을 함께 쓴다고 해 보겠습니다.</p>
+<ul><li>20% 할인 먼저: 50,000 × 0.8 − 5,000 = <b>35,000원</b></li><li>5,000원 쿠폰 먼저: (50,000 − 5,000) × 0.8 = <b>36,000원</b></li></ul>
+<p>퍼센트를 먼저, 금액 쿠폰을 나중에 적용하는 쪽이 항상 유리합니다. 적용 순서는 쇼핑몰이 정하는 경우가 많으니 결제 화면의 최종 금액으로 비교하세요.</p>
+<h2>1+1은 50%, 2+1은 33%</h2>
+<div class="wrap"><table><tr><th>행사</th><th>개당 할인율</th><th>개당 2,000원일 때</th></tr><tr><td>1+1</td><td>50%</td><td>1,000원</td></tr><tr><td>2+1</td><td>약 33.3%</td><td>약 1,333원</td></tr><tr><td>3+1</td><td>25%</td><td>1,500원</td></tr><tr><td>두 번째 상품 50%</td><td>25%</td><td>1,500원</td></tr></table></div>
+<p>"두 번째 상품 반값"은 50%처럼 보이지만 두 개를 평균하면 25% 할인입니다. 그리고 이 계산은 두 개를 모두 쓸 때만 맞습니다. 하나만 필요하다면 하나에 10%를 깎아 주는 가게가 더 쌉니다.</p>
+<h2>할인 전 가격을 거꾸로 구하기</h2>
+<p>30% 할인된 가격이 35,000원이라면 정가는 얼마일까요? 35,000원에 30%를 더하면 45,500원이지만 틀린 답입니다. 할인율은 정가를 기준으로 하므로 나눠야 합니다.</p>
+<p><b>정가 = 할인가 ÷ (1 − 할인율)</b> → 35,000 ÷ 0.7 = 50,000원</p>
+<p>같은 이유로 가격을 10% 올렸다가 10% 내리면 원래대로 돌아오지 않습니다. 10만 원이 11만 원이 되었다가 9만 9,000원이 됩니다.</p>
+<h2>%와 %p는 다르다</h2>
+<p>적립률이 2%에서 3%로 올랐다면 1%p(퍼센트포인트) 오른 것이고, 비율로는 50% 오른 것입니다. "적립 50% 증가"라는 문구를 보면 원래 몇 %였는지부터 확인하세요.</p>
+<h2>비교하기 전 마지막 확인</h2>
+<ul><li>배송비를 더한 금액으로 비교합니다. 작은 금액일수록 배송비가 할인율보다 중요합니다.</li><li>용량이 다르면 100g이나 1개당 가격으로 바꿔 봅니다.</li><li>쿠폰의 최대 할인 금액을 확인합니다. "20% 할인, 최대 5,000원"이라면 25,000원을 넘는 금액부터는 할인이 늘지 않습니다.</li><li>무료배송 금액을 채우려고 필요 없는 물건을 더 사지 않았는지 돌아봅니다.</li></ul>
+<div class="box"><a href="/#finance">금융 계산기</a>의 "할인율 / 세일"에 정가와 할인율, 추가 쿠폰 할인율을 넣으면 중복 할인을 순서대로 적용한 최종 가격이 나옵니다.</div>
+<h2>다른 가이드</h2>
+<ul><li><a href="/guide/apartment-area/">전용 84㎡인데 왜 34평일까: 아파트 면적 제대로 비교하는 법</a></li><li><a href="/guide/counting-days/">100일은 언제일까: 첫날을 세는 계산과 세지 않는 계산</a></li></ul>
+</main>
+<footer><div class="bar"><span>© 스마트 멀티 계산기 · 계산 결과와 글은 참고용입니다.</span><nav aria-label="하단 메뉴"><a href="/guide/">가이드</a><a href="/#privacy">개인정보처리방침</a></nav></div></footer>
+</body>
+</html>

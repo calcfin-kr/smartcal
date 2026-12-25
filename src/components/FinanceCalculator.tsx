@@ -11,6 +11,9 @@ import {
   Check,
 } from 'lucide-react';
 import { soundEngine } from '../utils/audioFeedback';
+import { getInsuranceRates } from '../utils/insuranceRates';
+
+const INSURANCE = getInsuranceRates();
 
 type FinanceTab = 'vat' | 'discount' | 'dutch' | 'salary' | 'savings' | 'loan' | 'severance';
 
@@ -119,18 +122,18 @@ export function FinanceCalculator() {
     const monthlyGross = salaryInputMode === 'annual' ? Math.round(salaryAmount / 12) : salaryAmount;
     const taxablePay = Math.max(0, monthlyGross - taxFreeMeal);
 
-    // 1. 국민연금 (4.5%, 상한 월 590만원 기준 최대 265,500원)
-    const pensionBase = Math.min(monthlyGross, 5900000);
-    const nationalPension = Math.round(pensionBase * 0.045);
+    // 1. 국민연금 (기준소득월액 상한 적용)
+    const pensionBase = Math.min(monthlyGross, INSURANCE.pensionCap);
+    const nationalPension = Math.round((pensionBase * INSURANCE.pension) / 100);
 
-    // 2. 건강보험 (3.545%)
-    const healthInsurance = Math.round(monthlyGross * 0.03545);
+    // 2. 건강보험
+    const healthInsurance = Math.round((monthlyGross * INSURANCE.health) / 100);
 
-    // 3. 장기요양보험 (건강보험의 12.95%)
-    const careInsurance = Math.round(healthInsurance * 0.1295);
+    // 3. 장기요양보험 (건강보험료 대비 비율)
+    const careInsurance = Math.round((healthInsurance * INSURANCE.care) / 100);
 
-    // 4. 고용보험 (0.9%)
-    const employmentInsurance = Math.round(monthlyGross * 0.009);
+    // 4. 고용보험
+    const employmentInsurance = Math.round((monthlyGross * INSURANCE.employment) / 100);
 
     // 5. 근로소득세 (간이세액표 기반 근사 계산)
     let incomeTax = 0;
@@ -661,29 +664,29 @@ export function FinanceCalculator() {
           {/* Deduction Breakdown Table */}
           <div className="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 space-y-2">
             <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-2">
-              월 공제 항목별 세부 내역
+              월 공제 항목별 세부 내역 ({INSURANCE.year}년 4대보험 요율)
             </span>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
               <div className="p-2.5 bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700">
-                <span className="text-slate-400 block text-[11px]">국민연금 (4.5%)</span>
+                <span className="text-slate-400 block text-[11px]">국민연금 ({INSURANCE.pension}%)</span>
                 <span className="font-mono font-semibold text-slate-800 dark:text-slate-200 tabular-nums">
                   {salaryResult.nationalPension.toLocaleString()} 원
                 </span>
               </div>
               <div className="p-2.5 bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700">
-                <span className="text-slate-400 block text-[11px]">건강보험 (3.545%)</span>
+                <span className="text-slate-400 block text-[11px]">건강보험 ({INSURANCE.health}%)</span>
                 <span className="font-mono font-semibold text-slate-800 dark:text-slate-200 tabular-nums">
                   {salaryResult.healthInsurance.toLocaleString()} 원
                 </span>
               </div>
               <div className="p-2.5 bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700">
-                <span className="text-slate-400 block text-[11px]">장기요양보험 (12.95%)</span>
+                <span className="text-slate-400 block text-[11px]">장기요양보험 (건보료의 {INSURANCE.care.toFixed(2)}%)</span>
                 <span className="font-mono font-semibold text-slate-800 dark:text-slate-200 tabular-nums">
                   {salaryResult.careInsurance.toLocaleString()} 원
                 </span>
               </div>
               <div className="p-2.5 bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700">
-                <span className="text-slate-400 block text-[11px]">고용보험 (0.9%)</span>
+                <span className="text-slate-400 block text-[11px]">고용보험 ({INSURANCE.employment}%)</span>
                 <span className="font-mono font-semibold text-slate-800 dark:text-slate-200 tabular-nums">
                   {salaryResult.employmentInsurance.toLocaleString()} 원
                 </span>

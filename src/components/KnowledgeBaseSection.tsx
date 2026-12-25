@@ -69,16 +69,16 @@ export function KnowledgeBaseSection() {
               03
             </div>
             <h3 className="font-bold text-sm text-slate-900 dark:text-white">
-              2026년 4대 보험 근로자 부담 요율표
+              2027년 4대 보험 근로자 부담 요율표
             </h3>
           </div>
           <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
             급여 지급 시 원천징수되는 4대 사회보험료율과 세액 기준입니다.
           </p>
           <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl font-mono text-[11px] text-slate-700 dark:text-slate-300 space-y-1">
-            <div>• 국민연금: 월 보수총액의 4.5%</div>
-            <div>• 건강보험: 3.545%</div>
-            <div>• 노인장기요양: 건강보험료의 12.95%</div>
+            <div>• 국민연금: 기준소득월액의 5.0%</div>
+            <div>• 건강보험: 3.595%</div>
+            <div>• 노인장기요양: 건강보험료의 13.90%</div>
             <div>• 고용보험: 0.9%</div>
             <div>• 식대 비과세 한도: 월 200,000원까지</div>
           </div>
@@ -132,6 +132,34 @@ export function KnowledgeBaseSection() {
             금·은 귀금속 1돈은 <strong>3.75g</strong>(1냥 = 10돈 = 37.5g)입니다. 육류 1근은 <strong>600g</strong>이지만 채소나 과일 1근은 전통적으로 <strong>375g</strong>으로 적용됩니다.
           </p>
         </article>
+      </div>
+
+      {/* 가이드 글 (public/guide) */}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h3 className="font-bold text-sm text-slate-900 dark:text-white">읽어 두면 좋은 글</h3>
+          <a href="/guide/" className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">전체 보기</a>
+        </div>
+        <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <li>
+            <a href="/guide/apartment-area/" className="block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 h-full hover:border-blue-400 transition-colors">
+              <span className="block font-bold text-sm text-slate-900 dark:text-white">전용 84㎡인데 왜 34평일까: 아파트 면적 제대로 비교하는 법</span>
+              <span className="block mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">전용면적·공급면적·계약면적의 차이와 평 환산법, 전용률과 평당가로 집을 비교할 때 주의할 점을 예시로 설명합니다.</span>
+            </a>
+          </li>
+          <li>
+            <a href="/guide/discount-calculation/" className="block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 h-full hover:border-blue-400 transition-colors">
+              <span className="block font-bold text-sm text-slate-900 dark:text-white">20% + 10% 할인은 30%가 아니다: 할인율 계산에서 자주 틀리는 것</span>
+              <span className="block mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">중복 할인, 1+1 행사, 쿠폰 적용 순서, 할인 전 가격 거꾸로 구하기까지 쇼핑할 때 쓰는 할인 계산을 정리했습니다.</span>
+            </a>
+          </li>
+          <li>
+            <a href="/guide/counting-days/" className="block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 h-full hover:border-blue-400 transition-colors">
+              <span className="block font-bold text-sm text-slate-900 dark:text-white">100일은 언제일까: 첫날을 세는 계산과 세지 않는 계산</span>
+              <span className="block mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">기념일, 디데이, 계약 만료일의 날짜 세는 법이 다른 이유와 하루 차이로 틀리지 않는 방법을 예시로 정리했습니다.</span>
+            </a>
+          </li>
+        </ul>
       </div>
 
       {/* FAQ Section (Matches JSON-LD) */}

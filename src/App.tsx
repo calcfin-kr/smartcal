@@ -403,6 +403,10 @@ export default function App() {
 
             {/* Mandatory Legal & Policy Links for AdSense Approval */}
             <div className="flex items-center gap-3 flex-wrap">
+              <a href="/guide/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium">
+                가이드
+              </a>
+              <span aria-hidden="true">·</span>
               <button
                 onClick={() => openLegal('privacy')}
                 className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium"
