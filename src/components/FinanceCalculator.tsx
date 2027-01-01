@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   Copy,
   Receipt,
@@ -12,14 +12,23 @@ import {
 } from 'lucide-react';
 import { soundEngine } from '../utils/audioFeedback';
 import { getInsuranceRates } from '../utils/insuranceRates';
-import { monthlyIncomeTax } from '../utils/incomeTax';
+import { calcSalary } from '../utils/salary';
+import { pathForFinanceTab, type FinanceTab } from '../pages';
 
 const INSURANCE = getInsuranceRates();
 
-type FinanceTab = 'vat' | 'discount' | 'dutch' | 'salary' | 'savings' | 'loan' | 'severance';
+interface FinanceCalculatorProps {
+  tabs: FinanceTab[]; // 현재 주소에서 보여줄 계산기
+  onNavigate: (path: string) => void;
+}
 
-export function FinanceCalculator() {
-  const [activeTab, setActiveTab] = useState<FinanceTab>('vat');
+export function FinanceCalculator({ tabs, onNavigate }: FinanceCalculatorProps) {
+  const [activeTab, setActiveTab] = useState<FinanceTab>(tabs[0]);
+
+  // 주소가 바뀌면 그 주소의 계산기를 보여줍니다.
+  useEffect(() => {
+    setActiveTab((current) => (tabs.includes(current) ? current : tabs[0]));
+  }, [tabs]);
 
   // Copy toast state
   const [copyToast, setCopyToast] = useState<string | null>(null);
@@ -119,60 +128,10 @@ export function FinanceCalculator() {
   }, [dutchTotal, dutchPeople, dutchRoundUnit, dutchRoundType]);
 
   // Salary calculations (4대보험 & 근로소득세 실수령액)
-  const salaryResult = useMemo(() => {
-    const monthlyGross = salaryInputMode === 'annual' ? Math.round(salaryAmount / 12) : salaryAmount;
-    const taxablePay = Math.max(0, monthlyGross - taxFreeMeal);
-
-    // 4대보험료는 비과세 식대를 뺀 과세 급여 기준
-    // 1. 국민연금 (기준소득월액 상한 적용)
-    const pensionBase = Math.min(taxablePay, INSURANCE.pensionCap);
-    const nationalPension = Math.round((pensionBase * INSURANCE.pension) / 100);
-
-    // 2. 건강보험
-    const healthInsurance = Math.round((taxablePay * INSURANCE.health) / 100);
-
-    // 3. 장기요양보험 (건강보험료 대비 비율)
-    const careInsurance = Math.round((healthInsurance * INSURANCE.care) / 100);
-
-    // 4. 고용보험
-    const employmentInsurance = Math.round((taxablePay * INSURANCE.employment) / 100);
-
-    // 5. 근로소득세 (연 세액을 구해 12로 나눈 추정치)
-    const incomeTax = monthlyIncomeTax({
-      annualTaxablePay:
-        salaryInputMode === 'annual' ? Math.max(0, salaryAmount - taxFreeMeal * 12) : taxablePay * 12,
-      dependents,
-      annualPension: nationalPension * 12,
-      annualOtherInsurance: (healthInsurance + careInsurance + employmentInsurance) * 12,
-    });
-
-    // 6. 지방소득세 (소득세의 10%)
-    const localIncomeTax = Math.floor(incomeTax * 0.1 / 10) * 10;
-
-    // 총 공제액
-    const totalDeductions =
-      nationalPension +
-      healthInsurance +
-      careInsurance +
-      employmentInsurance +
-      incomeTax +
-      localIncomeTax;
-
-    // 최종 실수령액
-    const netSalary = Math.max(0, monthlyGross - totalDeductions);
-
-    return {
-      monthlyGross,
-      nationalPension,
-      healthInsurance,
-      careInsurance,
-      employmentInsurance,
-      incomeTax,
-      localIncomeTax,
-      totalDeductions,
-      netSalary,
-    };
-  }, [salaryInputMode, salaryAmount, taxFreeMeal, dependents]);
+  const salaryResult = useMemo(
+    () => calcSalary({ mode: salaryInputMode, amount: salaryAmount, taxFree: taxFreeMeal, dependents }, INSURANCE),
+    [salaryInputMode, salaryAmount, taxFreeMeal, dependents]
+  );
 
   // Savings / Deposit calculations
   const savingsResult = useMemo(() => {
@@ -293,6 +252,7 @@ export function FinanceCalculator() {
               onClick={() => {
                 soundEngine.playClick('toggle');
                 setActiveTab(tab.id as FinanceTab);
+                onNavigate(pathForFinanceTab(tab.id as FinanceTab));
               }}
               className={`flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 transition-colors ${
                 isActive

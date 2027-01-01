@@ -2,9 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://smartcal.kr/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://smartcal.kr/guide/</loc>
@@ -21,5 +19,45 @@
   <url>
     <loc>https://smartcal.kr/guide/counting-days/</loc>
     <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://smartcal.kr/salary/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://smartcal.kr/vat/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://smartcal.kr/area/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://smartcal.kr/date/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://smartcal.kr/finance/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://smartcal.kr/programmer/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://smartcal.kr/about/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://smartcal.kr/contact/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://smartcal.kr/privacy/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://smartcal.kr/terms/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>

@@ -2,8 +2,12 @@ import { useState, useMemo } from 'react';
 import { Calendar, Plus, Minus, Clock, Heart, Award } from 'lucide-react';
 import { soundEngine } from '../utils/audioFeedback';
 
+// toISOString()은 UTC라 한국에서 오전 9시 전에는 어제 날짜가 됩니다.
+const toYmd = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
 export function DateCalculator() {
-  const todayStr = new Date().toISOString().slice(0, 10);
+  const todayStr = toYmd(new Date());
 
   // Sub-mode: 'diff' (두 날짜 간격), 'dday' (디데이), 'shift' (날짜 더하기/빼기)
   const [mode, setMode] = useState<'dday' | 'diff' | 'shift'>('dday');
@@ -13,7 +17,7 @@ export function DateCalculator() {
   const [ddayTarget, setDdayTarget] = useState<string>(() => {
     const d = new Date();
     d.setDate(d.getDate() + 30);
-    return d.toISOString().slice(0, 10);
+    return toYmd(d);
   });
 
   // Diff State
@@ -21,7 +25,7 @@ export function DateCalculator() {
   const [endDate, setEndDate] = useState<string>(() => {
     const d = new Date();
     d.setDate(d.getDate() + 100);
-    return d.toISOString().slice(0, 10);
+    return toYmd(d);
   });
   const [includeEndDay, setIncludeEndDay] = useState<boolean>(true);
 
@@ -177,7 +181,7 @@ export function DateCalculator() {
                   } else if (p.days) {
                     const d = new Date();
                     d.setDate(d.getDate() + p.days);
-                    setDdayTarget(d.toISOString().slice(0, 10));
+                    setDdayTarget(toYmd(d));
                   }
                 }}
                 className="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg text-slate-700 dark:text-slate-300 transition-colors"

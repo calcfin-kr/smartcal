@@ -18,69 +18,51 @@ import { UnitConverter } from './components/UnitConverter';
 import { FinanceCalculator } from './components/FinanceCalculator';
 import { HistoryDrawer } from './components/HistoryDrawer';
 import { KeyboardShortcutsModal } from './components/KeyboardShortcutsModal';
-import { LegalModal, LegalTab } from './components/LegalModal';
+import { PageArticle } from './components/PageArticle';
 import { KnowledgeBaseSection } from './components/KnowledgeBaseSection';
 import { AdSenseSlot } from './components/AdSenseSlot';
 import { HistoryItem } from './utils/calculatorEngine';
 import { soundEngine } from './utils/audioFeedback';
+import { HASH_PATHS, PAGES, pageByPath } from './pages';
 
-type AppTab = 'calc' | 'programmer' | 'date' | 'converter' | 'finance';
+const NAV_ICONS = { calc: CalcIcon, programmer: Cpu, date: Calendar, converter: ArrowLeftRight, finance: Receipt };
 
-const INITIAL_HISTORY: HistoryItem[] = [
-  {
-    id: 'demo-1',
-    expression: '84 × 0.3025',
-    result: '25.41',
-    timestamp: Date.now() - 1000 * 60 * 15,
-    note: '국민평형 84㎡ 평수',
-  },
-  {
-    id: 'demo-2',
-    expression: '125,000 + (125,000 × 0.1)',
-    result: '137,500',
-    timestamp: Date.now() - 1000 * 60 * 45,
-    note: '부가세 포함 합계',
-  },
-];
-
-export default function App() {
-  const [activeTab, setActiveTab] = useState<AppTab>(() => {
-    const hash = window.location.hash.replace('#', '');
-    if (['calc', 'programmer', 'date', 'converter', 'finance'].includes(hash)) {
-      return hash as AppTab;
-    }
-    return 'calc';
-  });
+export default function App({ initialPath }: { initialPath: string }) {
+  const [path, setPath] = useState<string>(() => pageByPath(initialPath).path);
+  const page = pageByPath(path);
+  const activeTab = page.tab;
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [shortcutsOpen, setShortcutsOpen] = useState<boolean>(false);
-  const [legalModalOpen, setLegalModalOpen] = useState<boolean>(() => window.location.hash === '#privacy');
-  const [legalTab, setLegalTab] = useState<LegalTab>('privacy');
   const [externalInput, setExternalInput] = useState<string | null>(null);
 
+  const navigate = (to: string) => {
+    if (to === path) return;
+    window.history.pushState(null, '', to);
+    setPath(to);
+    window.scrollTo(0, 0);
+  };
+
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace('#', '');
-      if (['calc', 'programmer', 'date', 'converter', 'finance'].includes(hash)) {
-        setActiveTab(hash as AppTab);
-      } else if (hash === 'privacy') {
-        setLegalTab('privacy');
-        setLegalModalOpen(true);
-      }
-    };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    const sync = () => setPath(pageByPath(HASH_PATHS[window.location.hash.slice(1)] ?? window.location.pathname).path);
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
   }, []);
+
+  useEffect(() => {
+    document.title = page.title;
+  }, [page]);
 
   // History state with LocalStorage
   const [history, setHistory] = useState<HistoryItem[]>(() => {
     try {
       const saved = localStorage.getItem('calc_history');
-      if (saved) return JSON.parse(saved);
+      // 예전 버전이 저장한 예시 기록(demo-)은 뺍니다.
+      if (saved) return (JSON.parse(saved) as HistoryItem[]).filter((item) => !item.id.startsWith('demo-'));
     } catch {
       // Fallback
     }
-    return INITIAL_HISTORY;
+    return [];
   });
 
   useEffect(() => {
@@ -153,11 +135,28 @@ export default function App() {
     );
   };
 
-  const openLegal = (tab: LegalTab) => {
-    soundEngine.playClick('toggle');
-    setLegalTab(tab);
-    setLegalModalOpen(true);
-  };
+  const navLinks = (className: (active: boolean) => string, iconClass: string) =>
+    PAGES.map((p) => {
+      const Icon = NAV_ICONS[p.tab];
+      const active = p.path === path;
+      return (
+        <a
+          key={p.path}
+          href={p.path}
+          aria-current={active ? 'page' : undefined}
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+            e.preventDefault();
+            soundEngine.playClick('toggle');
+            navigate(p.path);
+          }}
+          className={className(active)}
+        >
+          <Icon className={iconClass} />
+          {p.navLabel}
+        </a>
+      );
+    });
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col antialiased selection:bg-blue-500 selection:text-white transition-colors duration-200">
@@ -170,7 +169,7 @@ export default function App() {
             onClick={(e) => {
               e.preventDefault();
               soundEngine.playClick('toggle');
-              setActiveTab('calc');
+              navigate('/');
             }}
             className="flex items-center gap-2.5 whitespace-nowrap shrink-0 hover:opacity-90 transition-opacity"
             title="스마트 멀티 계산기 홈으로 이동"
@@ -184,67 +183,14 @@ export default function App() {
           </a>
 
           {/* Zone 2: 4–5 clean single-line text links */}
-          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-            <button
-              onClick={() => {
-                soundEngine.playClick('toggle');
-                setActiveTab('calc');
-              }}
-              className={`hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
-                activeTab === 'calc' ? 'text-blue-600 dark:text-blue-400 font-semibold' : ''
-              }`}
-            >
-              <CalcIcon className="w-4 h-4" />
-              일반 & 공학
-            </button>
-            <button
-              onClick={() => {
-                soundEngine.playClick('toggle');
-                setActiveTab('programmer');
-              }}
-              className={`hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
-                activeTab === 'programmer' ? 'text-blue-600 dark:text-blue-400 font-semibold' : ''
-              }`}
-            >
-              <Cpu className="w-4 h-4" />
-              프로그래머
-            </button>
-            <button
-              onClick={() => {
-                soundEngine.playClick('toggle');
-                setActiveTab('date');
-              }}
-              className={`hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
-                activeTab === 'date' ? 'text-blue-600 dark:text-blue-400 font-semibold' : ''
-              }`}
-            >
-              <Calendar className="w-4 h-4" />
-              디데이·날짜
-            </button>
-            <button
-              onClick={() => {
-                soundEngine.playClick('toggle');
-                setActiveTab('converter');
-              }}
-              className={`hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
-                activeTab === 'converter' ? 'text-blue-600 dark:text-blue-400 font-semibold' : ''
-              }`}
-            >
-              <ArrowLeftRight className="w-4 h-4" />
-              단위·평수
-            </button>
-            <button
-              onClick={() => {
-                soundEngine.playClick('toggle');
-                setActiveTab('finance');
-              }}
-              className={`hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
-                activeTab === 'finance' ? 'text-blue-600 dark:text-blue-400 font-semibold' : ''
-              }`}
-            >
-              <Receipt className="w-4 h-4" />
-              금융·실수령액
-            </button>
+          <nav aria-label="계산기 메뉴" className="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+            {navLinks(
+              (active) =>
+                `hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+                  active ? 'text-blue-600 dark:text-blue-400 font-semibold' : ''
+                }`,
+              'w-4 h-4'
+            )}
           </nav>
 
           {/* Zone 3: 1 primary action */}
@@ -270,34 +216,16 @@ export default function App() {
       </header>
 
       {/* Responsive Horizontal Navigation Bar (Tablet & Mobile) */}
-      <div className="lg:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2 flex items-center gap-1 overflow-x-auto scrollbar-none">
-        {[
-          { id: 'calc', label: '계산기', icon: CalcIcon },
-          { id: 'programmer', label: '프로그래머', icon: Cpu },
-          { id: 'date', label: '디데이·날짜', icon: Calendar },
-          { id: 'converter', label: '단위·평수', icon: ArrowLeftRight },
-          { id: 'finance', label: '금융·월급', icon: Receipt },
-        ].map((tab) => {
-          const Icon = tab.icon;
-          const isActive = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              onClick={() => {
-                soundEngine.playClick('toggle');
-                setActiveTab(tab.id as AppTab);
-              }}
-              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 transition-colors ${
-                isActive
-                  ? 'bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 font-semibold'
-                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100'
-              }`}
-            >
-              <Icon className="w-3.5 h-3.5" />
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
+      <div className="xl:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2 flex items-center gap-1 overflow-x-auto scrollbar-none">
+        {navLinks(
+          (active) =>
+            `flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 transition-colors ${
+              active
+                ? 'bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 font-semibold'
+                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100'
+            }`,
+          'w-3.5 h-3.5'
+        )}
       </div>
 
       {/* Main Content Area */}
@@ -308,19 +236,11 @@ export default function App() {
             <div className="flex items-center justify-between">
               <div>
                 <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                  {activeTab === 'calc' && '일반 & 공학용 계산기'}
-                  {activeTab === 'programmer' && '프로그래머 진법 & 비트 계산기'}
-                  {activeTab === 'date' && '날짜 간격 & 디데이(D-Day) 계산기'}
-                  {activeTab === 'converter' && '단위 환산 및 부동산 평수 계산기'}
-                  {activeTab === 'finance' && '금융 & 일상생활 계산기'}
+                  {page.h1}
                 </h1>
                 <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mt-1">
                   <span>
-                    {activeTab === 'calc' && '사칙연산 · 실시간 수식 미리보기 · 삼각함수 · 키보드 단축키 지원'}
-                    {activeTab === 'programmer' && '16진수(HEX) · 10진수(DEC) · 8진수(OCT) · 2진수(BIN) & 비트 토글'}
-                    {activeTab === 'date' && 'D-Day 카운트다운 · 두 날짜 간격 계산 · N일 후/전 날짜 계산'}
-                    {activeTab === 'converter' && '아파트 전용/공급 평수 ⇄ ㎡ · 평당 단가 · BMI 비만도 · 주유비 연비'}
-                    {activeTab === 'finance' && '부가세 10% · 할인율 · 연봉/월급 실수령액 · 예적금 이자 · N빵 정산 · 대출 · 퇴직금'}
+                    {page.subtitle}
                   </span>
                 </div>
               </div>
@@ -343,7 +263,7 @@ export default function App() {
 
             {activeTab === 'converter' && <UnitConverter />}
 
-            {activeTab === 'finance' && <FinanceCalculator />}
+            {activeTab === 'finance' && <FinanceCalculator tabs={page.financeTabs!} onNavigate={navigate} />}
 
             {/* AdSense In-Content Responsive Banner */}
             <AdSenseSlot format="horizontal" />
@@ -354,11 +274,11 @@ export default function App() {
             <HistoryDrawer
               items={history}
               onSelectExpression={(expr) => {
-                setActiveTab('calc');
+                navigate('/');
                 setExternalInput(expr);
               }}
               onSelectResult={(val) => {
-                setActiveTab('calc');
+                navigate('/');
                 setExternalInput(val.replace(/,/g, ''));
               }}
               onClearHistory={handleClearHistory}
@@ -385,8 +305,7 @@ export default function App() {
           </div>
         </div>
 
-        {/* High-Value Knowledge Base & FAQ Section for AdSense and SEO Quality */}
-        <KnowledgeBaseSection />
+        {page.path === '/' ? <KnowledgeBaseSection /> : <PageArticle page={page} />}
       </main>
 
       {/* Semantic Footer with Google Search Console & AdSense Legal Links */}
@@ -407,33 +326,21 @@ export default function App() {
                 가이드
               </a>
               <span aria-hidden="true">·</span>
-              <button
-                onClick={() => openLegal('privacy')}
-                className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium"
-              >
+              <a href="/about/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium">
+                소개
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href="/contact/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium">
+                문의
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href="/privacy/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium">
                 개인정보처리방침
-              </button>
+              </a>
               <span aria-hidden="true">·</span>
-              <button
-                onClick={() => openLegal('terms')}
-                className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium"
-              >
+              <a href="/terms/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium">
                 이용약관
-              </button>
-              <span aria-hidden="true">·</span>
-              <button
-                onClick={() => openLegal('disclaimer')}
-                className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium"
-              >
-                면책조항
-              </button>
-              <span aria-hidden="true">·</span>
-              <button
-                onClick={() => openLegal('contact')}
-                className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium"
-              >
-                운영자 문의
-              </button>
+              </a>
               <span aria-hidden="true">·</span>
               <button
                 onClick={() => setShortcutsOpen(true)}
@@ -461,12 +368,6 @@ export default function App() {
       <KeyboardShortcutsModal
         isOpen={shortcutsOpen}
         onClose={() => setShortcutsOpen(false)}
-      />
-
-      <LegalModal
-        isOpen={legalModalOpen}
-        initialTab={legalTab}
-        onClose={() => setLegalModalOpen(false)}
       />
     </div>
   );
